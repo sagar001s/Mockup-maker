@@ -1,0 +1,134 @@
+Build a web-based AI Mockup Maker / Product Imprint Preview Tool with the following capabilities:
+
+1. Product Shape Analysis
+
+Accept a product image from the user (JPG/PNG/WebP).
+
+Use AI to detect and generate a full mask of the product shape (precise boundary detection, including curves, edges, depth perception like mugs, bottles, shirts, boxes, etc.).
+
+Convert detected product shape into a scalable clipping region (SVG/PATH or Transparent mask) that can restrict logo placement.
+
+The shape detection must work dynamically for new uploaded products, not just prebuilt ones.
+
+2. Logo Upload & Placement
+
+Support upload of logo file formats:
+✅ PNG (transparent),
+✅ SVG (vector),
+✅ EPS (parsed to SVG or Canvas Path),
+✅ PDF vector logos (converted if needed).
+
+Once uploaded, logo should:
+
+Appear automatically on the detected product surface.
+
+Be draggable (movable), scalable, and rotatable.
+
+Always stay inside product boundaries using the generated mask.
+
+Never overflow outside the product shape.
+
+Respect curved surfaces (like cylindrical mapping for mugs, bottles).
+
+Be clipped, not just visually restricted — meaning user should never be able to place outside the product.
+
+3. Imprint / Branding Method Options
+
+Provide a dropdown to select imprint method. Supported imprint renders must visually match industry standards:
+
+Method	Effect Required
+Print	Normal full-color flat print preview
+Laser Engrave	Metallic/grey engraved effect + slight depth shadow
+Embossed	Raised 3D depth effect + light/shadow
+Debossed	Pressed inward depth effect + shadow
+Metal Etch	Slight glossy engraved metallic look
+Wood Engrave	Burnt engraved texture for wooden products
+Sticker/Label	Realistic label overlay with soft edges
+UV Print	Slight glossy top layer look
+
+Effects must be generated dynamically once method is selected, applied to logo preview instantly.
+
+Depth based effects (emboss/deboss/engrave) should look 3D but not require 3D model upload.
+
+Use normal maps / shadows / inner bevels to simulate depth realistically.
+
+4. Logo Position Controls
+
+Include UI controls for:
+
+Move (free drag)
+
+Scale slider + pinch support
+
+Rotation
+
+Center align on surface
+
+Snap to edges but within bounds
+
+Reset position
+
+5. Multi-Surface Support
+
+For products with multiple imprint areas, AI should detect possible branding surfaces like:
+
+Front
+
+Back
+
+Side A
+
+Side B
+
+Top
+
+Bottom
+
+Sleeve
+
+Cap/seal area (bottle cap, lid, etc.)
+
+Show detected areas as clickable preview zones.
+
+6. Output Quality
+
+The preview must look premium, realistic, and ready for e-commerce visualization.
+
+No distortion, no blur, no rough edges around logo or imprint.
+
+Keep UI minimal, modern, intuitive — similar to Freepik mockup makers.
+
+7. Tech Requirements
+
+Use React (Vite or Next.js) + Tailwind.
+
+Use AI via available in-app model (no external API required unless shape parsing needs it).
+
+Product mask must be stored temporarily for clipping.
+
+Must support mobile + desktop responsiveness.
+
+Final Goal
+
+User flow must work like this:
+
+Upload product → AI detects shape
+
+AI generates mask/clipping region
+
+Upload logo (PNG/SVG/EPS) → appears on product
+
+Logo can be moved/scaled/rotated but never leaves product bounds
+
+User selects imprint method → logo updates visually with that effect
+
+User can choose different branding surfaces if detected
+
+Live preview always looks realistic
+
+Extra (Optional but good to have)
+
+AI suggests best imprint method based on product material
+(example: metal → laser engrave, wood → wood burn, fabric → print/sticker)
+
+Show a small text label like: “Recommended: Laser Engraving for this product”
